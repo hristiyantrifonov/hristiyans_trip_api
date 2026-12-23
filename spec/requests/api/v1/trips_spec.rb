@@ -148,6 +148,16 @@ RSpec.describe "Api::V1::Trips", type: :request do
         expect(names).to eq(names.sort)
       end
 
+      it "sorts by name descending" do
+        get "#{base_url}?sort=name&order=desc&per_page=20"
+        json = response.parsed_body
+
+        test_trip_names = [trip_a.name, trip_m.name, trip_z.name]
+        names = json["data"].map { |t| t["name"] } & test_trip_names
+
+        expect(names).to eq([trip_z.name, trip_m.name, trip_a.name])
+      end
+
       it "sorts by rating ascending" do
         get "#{base_url}?sort=rating&order=asc"
         json = response.parsed_body

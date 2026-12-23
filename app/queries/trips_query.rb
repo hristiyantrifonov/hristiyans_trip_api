@@ -59,7 +59,7 @@ class TripsQuery
     if params[:sort] == "rating"
       scope.order(Arel.sql("rating #{direction}, name asc"))
     else
-      scope.order(Arel.sql("name asc"))
+      scope.order(Arel.sql("name #{direction}"))
     end
   end
 
