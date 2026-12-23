@@ -1,4 +1,4 @@
-Trip.destroy_all
+# Trip.destroy_all
 
 Trip.create!([
                {
