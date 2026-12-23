@@ -8,3 +8,6 @@ doc/
 coverage/
 vendor/
 tmp/
+
+# Encryption keys must never be committed
+/config/*.key
