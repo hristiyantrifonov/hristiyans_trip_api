@@ -8,7 +8,7 @@ export default function TripRating({ rating }: RatingProps) {
   return (
     <p>
       Rated:{" "}
-      <span>
+      <span className="trip-rating-stars">
         {"★".repeat(rating)}
         {"☆".repeat(MAX_RATING - rating)}
       </span>
