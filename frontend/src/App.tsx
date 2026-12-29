@@ -1,8 +1,32 @@
+import { useEffect, useState } from "react";
+import { fetchAllTrips } from "./api/trips";
+import TripCard from "./components/TripCard";
+import type { TripSummary } from "./types";
+
 export default function App() {
-  // TODO: load the trips and render a TripCard for each one
-  return (
-    <main>
-      <h1>Trips</h1>
-    </main>
-  );
+    const [trips, setTrips] = useState<TripSummary[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
+
+    useEffect(() => {
+        fetchAllTrips()
+            .then((response) => setTrips(response.data))
+            .catch(() => setError(true))
+            .finally(() => setLoading(false));
+    }, []);
+
+    return (
+        <main>
+            <h2>Welcome to Hristiyan's Trip API</h2>
+
+            {loading && <p>Loading…</p>}
+            {error && <p>Could not load trips.</p>}
+
+            <div className="trip-grid">
+                {trips.map((trip) => (
+                    <TripCard key={trip.id} trip={trip} />
+                ))}
+            </div>
+        </main>
+    );
 }

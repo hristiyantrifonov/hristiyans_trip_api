@@ -2,3 +2,9 @@ body {
   margin: 0;
   font-family: system-ui, sans-serif;
 }
+
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
