@@ -32,3 +32,10 @@ body {
   width: 60%;
   margin: 2em auto;
 }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}

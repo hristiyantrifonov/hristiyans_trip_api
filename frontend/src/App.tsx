@@ -1,41 +1,66 @@
 import { useEffect, useState } from "react";
 import { fetchAllTrips } from "./api/trips";
 import TripCard from "./components/TripCard";
+import Pagination from "./components/Pagination"
 import type { TripSummary } from "./types";
 
 export default function App() {
-    const [trips, setTrips] = useState<TripSummary[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(false);
+  const [trips, setTrips] = useState<TripSummary[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
 
-    useEffect(() => {
-        fetchAllTrips()
-            .then((response) => setTrips(response.data))
-            .catch(() => setError(true))
-            .finally(() => setLoading(false));
-    }, []);
+  useEffect(() => {
+      fetchAllTrips(page)
+          .then(
+            (response) => {
+              setTrips(response.data)
+              setTotalPages(response.meta.total_pages);
+            }
+          )
+          .catch(
+            () => setError(true)
+          )
+          .finally(
+            () => setLoading(false)
+          );
+  }, [page]); // re-running once 'page' changes
 
-    return (
-        <main>
-          <div id="ui-header">
-            <h2>Welcome to Hristiyan's Trip API</h2>
-            <hr/>
-          </div>
+  function handlePageChange(newPage: number) {
+    setLoading(true)
+    setError(false)
+    setPage(newPage)
+  }
 
-          {loading && <p>Loading…</p>}
-          {error && <p>Could not load trips.</p>}
+  return (
+      <main>
+        <div id="ui-header">
+          <h2>Welcome to Hristiyan's Trip API</h2>
+          <hr/>
+        </div>
 
-          <div className="trip-grid">
-              {trips.map((trip) => (
-                  <TripCard key={trip.id} trip={trip} />
-              ))}
-          </div>
+        {loading && <p>Loading…</p>}
+        {error && <p>Could not load trips.</p>}
 
-          <div id="ui-footer">
-            <hr/>
-            {/*  TODO add pagination here*/}
-          </div>
+        <div className="trip-grid">
+            {trips.map((trip) => (
+                <TripCard key={trip.id} trip={trip} />
+            ))}
+        </div>
 
-        </main>
-    );
+        <div id="ui-footer">
+          <hr/>
+          {totalPages > 1 && (
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              disabled={loading}
+              onPageChange={handlePageChange}
+            />
+          )}
+        </div>
+
+      </main>
+  );
 }
