@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { TripSummary } from "../types";
+import TripRating from "./TripRating";
 
 interface TripCardProps {
   trip: TripSummary;
@@ -26,7 +27,7 @@ export default function TripCard({ trip }: TripCardProps) {
           {trip.short_description}
         </div>
         <div className="trip-rating-section">
-          {trip.rating}
+          <TripRating rating={trip.rating}/>
         </div>
       </article>
   );
