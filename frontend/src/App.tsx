@@ -17,16 +17,25 @@ export default function App() {
 
     return (
         <main>
+          <div id="ui-header">
             <h2>Welcome to Hristiyan's Trip API</h2>
+            <hr/>
+          </div>
 
-            {loading && <p>Loading…</p>}
-            {error && <p>Could not load trips.</p>}
+          {loading && <p>Loading…</p>}
+          {error && <p>Could not load trips.</p>}
 
-            <div className="trip-grid">
-                {trips.map((trip) => (
-                    <TripCard key={trip.id} trip={trip} />
-                ))}
-            </div>
+          <div className="trip-grid">
+              {trips.map((trip) => (
+                  <TripCard key={trip.id} trip={trip} />
+              ))}
+          </div>
+
+          <div id="ui-footer">
+            <hr/>
+            {/*  TODO add pagination here*/}
+          </div>
+
         </main>
     );
 }
