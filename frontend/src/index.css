@@ -1,3 +1,9 @@
+main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -31,6 +37,26 @@ body {
 #ui-footer {
   width: 60%;
   margin: 2em auto;
+}
+
+#project-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: fit-content;
+  margin: 1rem 0;
+  padding: 0.75rem 2.5rem;
+  background: #257a3c;
+  color: white;
+  clip-path: polygon(1.5rem 0, 100% 0, calc(100% - 1.5rem) 100%, 0 100%);
+}
+
+#project-heading > * {
+  margin: 0;
+}
+
+#project-heading h1 {
+  font-size: 1.5rem;
 }
 
 .pagination {

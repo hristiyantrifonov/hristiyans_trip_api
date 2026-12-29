@@ -36,7 +36,10 @@ export default function App() {
   return (
       <main>
         <div id="ui-header">
-          <h2>Welcome to Hristiyan's Trip API</h2>
+          <div id="project-heading">
+            <h1>Trip API</h1>
+            <p>by Hristiyan Trifonov</p>
+          </div>
           <hr/>
         </div>
 
