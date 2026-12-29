@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchAllTrips } from "./api/trips";
+import { fetchTrips } from "./api/trips";
 import TripCard from "./components/TripCard";
 import Pagination from "./components/Pagination"
 import type { TripSummary } from "./types";
@@ -12,7 +12,7 @@ export default function App() {
   const [totalPages, setTotalPages] = useState(0);
 
   useEffect(() => {
-      fetchAllTrips(page)
+      fetchTrips(page)
           .then(
             (response) => {
               setTrips(response.data)
@@ -43,11 +43,13 @@ export default function App() {
         {loading && <p>Loading…</p>}
         {error && <p>Could not load trips.</p>}
 
-        <div className="trip-grid">
+        {!error && (
+          <div className="trip-grid">
             {trips.map((trip) => (
-                <TripCard key={trip.id} trip={trip} />
+              <TripCard key={trip.id} trip={trip} />
             ))}
-        </div>
+          </div>
+        )}
 
         <div id="ui-footer">
           <hr/>
