@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { fetchTrips } from "./api/trips";
 import TripCard from "./components/TripCard";
 import Pagination from "./components/Pagination"
+import type { SortingOption } from "./components/SortingSelect";
 import type { TripSummary } from "./types";
+import SortingSelect from "./components/SortingSelect";
 
 export default function App() {
   const [trips, setTrips] = useState<TripSummary[]>([]);
@@ -10,9 +12,10 @@ export default function App() {
   const [error, setError] = useState(false);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
+  const [sortOption, setSortOption] = useState<SortingOption>("name-asc");
 
   useEffect(() => {
-      fetchTrips(page)
+      fetchTrips(page, sortOption)
           .then(
             (response) => {
               setTrips(response.data)
@@ -25,7 +28,7 @@ export default function App() {
           .finally(
             () => setLoading(false)
           );
-  }, [page]); // re-running once 'page' changes
+  }, [page, sortOption]); // re-running once 'page' changes
 
   function handlePageChange(newPage: number) {
     setLoading(true)
@@ -33,12 +36,22 @@ export default function App() {
     setPage(newPage)
   }
 
+  function handleSortChange(newSort: SortingOption) {
+    setLoading(true);
+    setError(false);
+    setSortOption(newSort);
+    setPage(1);
+  }
+
   return (
       <main>
         <div id="ui-header">
-          <div id="project-heading">
-            <h1>Trip API</h1>
-            <p>by Hristiyan Trifonov</p>
+          <div className="header-row">
+            <div id="project-heading">
+              <h1>Trip API</h1>
+              <p>by Hristiyan Trifonov</p>
+            </div>
+            <SortingSelect value={sortOption} disabled={loading} onChange={handleSortChange} />
           </div>
           <hr/>
         </div>
